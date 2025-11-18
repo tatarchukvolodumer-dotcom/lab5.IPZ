@@ -1,0 +1,121 @@
+@startuml
+class work5.visitor.RepairVisitor {
+- double totalCost
+- int totalTime
++ void apply(Engine)
++ void apply(Wheel)
++ void apply(Body)
++ double getTotalCost()
++ int getTotalTime()
++ void generateReport()
+}
+
+
+class work5.interpreter.ConstantExpression {
+- boolean value
++ boolean interpret(Context)
+}
+
+
+class work5.visitor.Wheel {
+- String state
+- double repairCost
+- int replacementTime
++ void accept(Operation)
++ double getRepairCost()
++ int getReplacementTime()
+}
+
+
+class work5.visitor.Body {
+- String state
+- double repairCost
+- int repairTime
++ void accept(Operation)
++ double getRepairCost()
++ int getRepairTime()
+}
+
+
+class work5.interpreter.AndExpression {
+- Expression left
+- Expression right
++ boolean interpret(Context)
+}
+
+
+class work5.Main {
++ {static} void main(String[])
+}
+
+class work5.visitor.Engine {
+- String state
+- double repairCost
+- int repairTime
++ void accept(Operation)
++ double getRepairCost()
++ int getRepairTime()
+}
+
+
+class work5.interpreter.NotExpression {
+- Expression expression
++ boolean interpret(Context)
+}
+
+
+class work5.interpreter.VariableExpression {
+- String variable
++ boolean interpret(Context)
+}
+
+
+interface work5.visitor.CarPart {
+~ void accept(Operation)
+}
+
+class work5.interpreter.Context {
+- Map<String,Boolean> values
++ void setValue(String,boolean)
++ boolean getValue(String)
+}
+
+
+interface work5.interpreter.Expression {
+~ boolean interpret(Context)
+}
+
+class work5.interpreter.OrExpression {
+- Expression left
+- Expression right
++ boolean interpret(Context)
+}
+
+
+interface work5.visitor.Operation {
+~ void apply(Engine)
+~ void apply(Wheel)
+~ void apply(Body)
+}
+
+class work5.visitor.Car {
+- Engine engine
+- Wheel[] wheels
+- Body body
++ void accept(Operation)
+}
+
+
+
+
+work5.visitor.Operation <|.. work5.visitor.RepairVisitor
+work5.interpreter.Expression <|.. work5.interpreter.ConstantExpression
+work5.visitor.CarPart <|.. work5.visitor.Wheel
+work5.visitor.CarPart <|.. work5.visitor.Body
+work5.interpreter.Expression <|.. work5.interpreter.AndExpression
+work5.visitor.CarPart <|.. work5.visitor.Engine
+work5.interpreter.Expression <|.. work5.interpreter.NotExpression
+work5.interpreter.Expression <|.. work5.interpreter.VariableExpression
+work5.interpreter.Expression <|.. work5.interpreter.OrExpression
+work5.visitor.CarPart <|.. work5.visitor.Car
+@enduml
