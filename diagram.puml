@@ -74,6 +74,10 @@ interface work5.visitor.CarPart {
 ~ void accept(Operation)
 }
 
+class work5.interpreter.Interpreter {
++ boolean interpret(Expression,Context)
+}
+
 class work5.interpreter.Context {
 - Map<String,Boolean> values
 + void setValue(String,boolean)

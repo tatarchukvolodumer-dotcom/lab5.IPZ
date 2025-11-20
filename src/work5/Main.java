@@ -19,23 +19,21 @@ public class Main {
      */
     public static void main(String[] args) {
 
-        // Демонстрація роботи шаблону Interpreter
-        System.out.println("Демонстрація шаблону Interpreter:");
-
         // Створюємо контекст з початковими значеннями змінних
         work5.interpreter.Context context = new work5.interpreter.Context();
         context.setValue("x", true);
         context.setValue("y", false);
         context.setValue("z", true);
 
-        // Створення логічного виразу (x AND y) OR (NOT z)
+        // Створюємо логічний вираз (x AND y) OR (NOT z)
         work5.interpreter.Expression expression = new work5.interpreter.OrExpression(
                 new work5.interpreter.AndExpression(new work5.interpreter.VariableExpression("x"), new work5.interpreter.VariableExpression("y")),
                 new work5.interpreter.NotExpression(new work5.interpreter.VariableExpression("z"))
         );
 
-        // Обчислення значення виразу
-        boolean result = expression.interpret(context);
+        // Створюємо Інтерпретатор і виконуємо інтерпретацію
+        Interpreter interpreter = new Interpreter();
+        boolean result = interpreter.interpret(expression, context);
 
         // Виведення результату
         System.out.println("Результат виразу (x AND y) OR (NOT z): " + result);
